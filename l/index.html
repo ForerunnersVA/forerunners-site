@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Forerunners…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#111; color:#fff; font-family:"Archivo",sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:24px; }
+  h1 { font-family:"Anton",sans-serif; text-transform:uppercase; letter-spacing:2px; font-size:28px; margin:0 0 8px; }
+  .rule { width:90px; height:2px; background:#FF3B12; margin:14px auto; }
+  p { color:#8A8A90; font-size:14px; max-width:320px; }
+  a { display:inline-block; margin-top:22px; background:#FF3B12; color:#fff; text-decoration:none; font-weight:700; font-size:13px; letter-spacing:1px; text-transform:uppercase; border-radius:999px; padding:14px 30px; }
+</style>
+</head>
+<body>
+<h1>Forerunners</h1>
+<div class="rule"></div>
+<p>Opening the app… If nothing happens, get Forerunners Live from the App Store.</p>
+<a id="store" href="https://apps.apple.com/app/id6785280562">Get the app</a>
+<script>
+  // Shared links carry ?to=<in-app path>. Try the app first; fall back to the App Store.
+  var to = new URLSearchParams(location.search).get("to") || "";
+  // Allow only path-shaped values so nothing can smuggle a foreign URL through the redirect.
+  if (!/^[A-Za-z0-9\/\-_?=&.]*$/.test(to)) to = "";
+  location.href = "forerunnerslive://" + to;
+  setTimeout(function () {
+    location.replace("https://apps.apple.com/app/id6785280562");
+  }, 1600);
+</script>
+</body>
+</html>
