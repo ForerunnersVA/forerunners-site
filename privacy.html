@@ -3,12 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Forerunners</title>
+<title>Privacy Policy — Forerunners Live</title>
+<meta name="description" content="How Forerunners Holding Company collects, uses, discloses, retains, and protects personal information in connection with Forerunners Live.">
+<link rel="canonical" href="https://forerunnersva.github.io/forerunners-site/privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privacy Policy — Forerunners Live">
+<meta property="og:description" content="How Forerunners Holding Company collects, uses, discloses, retains, and protects personal information in connection with Forerunners Live.">
+<meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ---------------------------------------------------------------------------
+   Long-document styles, scoped to .policy so the shared style.css keeps
+   governing the home and support pages unchanged. The base sheet is tuned for
+   short pages (720px measure, no contents rail); a 34-section legal document
+   needs a wider shell, a sticky index, and hanging section numerals.
+   --------------------------------------------------------------------------- */
+.policy-main { max-width: 1120px; padding-top: 40px; }
+
+.policy-head { border-bottom: 1px solid var(--border); padding-bottom: 26px; }
+.policy-head h1 { font-size: clamp(34px, 7vw, 52px); }
+.policy-head .entity { color: var(--text-secondary); font-size: 15px; margin-top: 10px; }
+.policy-dates {
+  display: flex; flex-wrap: wrap; gap: 28px;
+  margin-top: 22px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.policy-dates div { min-width: 150px; }
+.policy-dates dt {
+  color: var(--text-secondary);
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.policy-dates dd { font-size: 15px; font-weight: 700; margin-top: 4px; }
+
+.policy-layout { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 34px; align-items: start; }
+@media (min-width: 960px) { .policy-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 56px; } }
+
+/* Contents rail ------------------------------------------------------------- */
+.policy-toc-title {
+  color: var(--text-secondary);
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.policy-toc ol { list-style: none; margin: 0; padding: 0; }
+.policy-toc li { margin: 0; }
+.policy-toc a {
+  display: grid; grid-template-columns: 26px 1fr; gap: 4px;
+  padding: 6px 0 6px 11px;
+  border-left: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 13px; line-height: 1.4; text-decoration: none;
+  transition: color .16s ease, border-color .16s ease;
+}
+.policy-toc a span { font-weight: 800; font-variant-numeric: tabular-nums; }
+.policy-toc a:hover { color: var(--ink); }
+.policy-toc a[aria-current="true"] { color: var(--ink); font-weight: 700; border-left-color: var(--orange); }
+.policy-toc a[aria-current="true"] span { color: var(--orange); }
+@media (min-width: 960px) {
+  .policy-rail { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; }
+  .policy-toc-mobile { display: none; }
+}
+@media (max-width: 959px) { .policy-rail { display: none; } }
+
+.policy-toc-mobile {
+  background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+}
+.policy-toc-mobile > summary {
+  cursor: pointer; list-style: none;
+  padding: 16px 20px;
+  font-family: "Anton", sans-serif; font-size: 17px;
+  text-transform: uppercase; letter-spacing: .5px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.policy-toc-mobile > summary::-webkit-details-marker { display: none; }
+.policy-toc-mobile > summary::after {
+  content: ""; width: 8px; height: 8px;
+  border-right: 2px solid var(--orange); border-bottom: 2px solid var(--orange);
+  transform: rotate(45deg) translateY(-25%);
+}
+.policy-toc-mobile[open] > summary::after { transform: rotate(-135deg) translateY(-25%); }
+.policy-toc-mobile .inner { padding: 0 20px 16px; }
+
+/* Document ------------------------------------------------------------------ */
+.policy-doc { max-width: 660px; }
+.policy-doc .lede {
+  border-left: 2px solid var(--orange);
+  padding-left: 18px;
+  margin-top: 0;
+}
+.policy-doc .section { padding-top: 34px; scroll-margin-top: 20px; }
+.policy-doc .section + .section { border-top: 1px solid var(--border); }
+.policy-doc .section h2 {
+  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px;
+  font-size: clamp(21px, 3vw, 27px);
+  line-height: 1.12;
+  margin: 0 0 14px;
+}
+.policy-doc .section-num { color: var(--orange); font-size: .82em; font-variant-numeric: tabular-nums; }
+.policy-doc .section h3 {
+  font-family: "Archivo", sans-serif;
+  color: var(--orange);
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  margin: 26px 0 4px;
+}
+.policy-doc .section ul { margin: 4px 0 6px; padding: 0; list-style: none; }
+.policy-doc .section ul li { position: relative; padding-left: 19px; margin-top: 5px; }
+.policy-doc .section ul li::before {
+  content: ""; position: absolute; left: 3px; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--orange);
+}
+
+/* Chrome -------------------------------------------------------------------- */
+.policy-progress {
+  position: fixed; top: 0; left: 0; z-index: 50;
+  height: 3px; width: 100%;
+  background: var(--orange);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.policy-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--border); border-radius: 50%;
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.policy-top.on { opacity: 1; visibility: visible; transform: none; }
+.policy-top::before {
+  content: ""; width: 8px; height: 8px;
+  border-left: 2px solid var(--ink); border-top: 2px solid var(--ink);
+  transform: rotate(45deg) translate(1px, 1px);
+}
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+
+@media print {
+  header, footer, .policy-toc, .policy-progress, .policy-top { display: none !important; }
+  .policy-layout { display: block; }
+  .policy-main, .policy-doc { max-width: none; }
+  .policy-doc .section h2, .policy-doc .section h3 { page-break-after: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+}
+</style>
 </head>
 <body>
+<div class="policy-progress" id="policyProgress"></div>
 <header>
   <a href="./"><div class="wordmark">Forerunners</div></a>
   <div class="rule"></div>
@@ -18,42 +160,970 @@
     <a href="privacy.html" class="active">Privacy</a>
   </nav>
 </header>
-<main>
-  <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: July 23, 2026</p>
-  <p class="lede">Forerunners uses your data to operate a live coaching service — and for nothing else. This page explains what we collect, why, and who processes it on our behalf.</p>
+<main class="policy-main">
+  <div class="policy-head">
+    <h1>Privacy Policy</h1>
+    <p class="entity">Forerunners Live · Operated by Forerunners Holding Company</p>
+    <dl class="policy-dates">
+      <div><dt>Effective date</dt><dd>August 13, 2026</dd></div>
+      <div><dt>Last updated</dt><dd>August 13, 2026</dd></div>
+      <div><dt>Privacy contact</dt><dd><a href="mailto:privacy@forerunners.org">privacy@forerunners.org</a></dd></div>
+    </dl>
+  </div>
 
-  <h2>What we collect</h2>
-  <ul>
-    <li><strong>Account data</strong> — your phone number (used to sign in), name, optional email, timezone, and profile photo.</li>
-    <li><strong>Activity data</strong> — class registrations, bookings, live-session participation, learning-track progress, FR points balance and transactions, and reviews you write.</li>
-    <li><strong>Support data</strong> — support tickets and messages you send us, including attachments.</li>
-    <li><strong>Content you upload</strong> — profile photos and, for coaches, class and library materials.</li>
-    <li><strong>Device data</strong> — a push notification token if you enable notifications, and basic technical logs needed to keep the service running.</li>
-  </ul>
+  <div class="policy-layout">
+    <nav class="policy-toc policy-rail" aria-label="Contents">
+      <p class="policy-toc-title">Contents</p>
+      <ol>
+          <li><a href="#introduction"><span>1</span>Introduction</a></li>
+          <li><a href="#information-we-collect"><span>2</span>Information We Collect</a></li>
+          <li><a href="#live-audio-and-video-sessions"><span>3</span>Live Audio and Video Sessions</a></li>
+          <li><a href="#public-group-and-private-sessions"><span>4</span>Public, Group, and Private Sessions</a></li>
+          <li><a href="#session-recordings"><span>5</span>Session Recordings</a></li>
+          <li><a href="#transcription-ai-summaries-and-intelligent-features"><span>6</span>Transcription, AI Summaries, and Intelligent Features</a></li>
+          <li><a href="#user-content"><span>7</span>User Content</a></li>
+          <li><a href="#payment-and-transaction-information"><span>8</span>Payment and Transaction Information</a></li>
+          <li><a href="#device-and-technical-information"><span>9</span>Device and Technical Information</a></li>
+          <li><a href="#usage-and-interaction-information"><span>10</span>Usage and Interaction Information</a></li>
+          <li><a href="#camera-microphone-photos-and-device-permissions"><span>11</span>Camera, Microphone, Photos, and Device Permissions</a></li>
+          <li><a href="#location-information"><span>12</span>Location Information</a></li>
+          <li><a href="#contacts-and-connections"><span>13</span>Contacts and Connections</a></li>
+          <li><a href="#information-from-third-parties"><span>14</span>Information From Third Parties</a></li>
+          <li><a href="#how-we-use-personal-information"><span>15</span>How We Use Personal Information</a></li>
+          <li><a href="#personalization-and-recommendations"><span>16</span>Personalization and Recommendations</a></li>
+          <li><a href="#analytics-cookies-and-similar-technologies"><span>17</span>Analytics, Cookies, and Similar Technologies</a></li>
+          <li><a href="#advertising-and-tracking"><span>18</span>Advertising and Tracking</a></li>
+          <li><a href="#how-we-disclose-personal-information"><span>19</span>How We Disclose Personal Information</a></li>
+          <li><a href="#aggregated-and-de-identified-information"><span>20</span>Aggregated and De-Identified Information</a></li>
+          <li><a href="#data-retention"><span>21</span>Data Retention</a></li>
+          <li><a href="#account-deletion-and-data-deletion"><span>22</span>Account Deletion and Data Deletion</a></li>
+          <li><a href="#your-choices-and-privacy-rights"><span>23</span>Your Choices and Privacy Rights</a></li>
+          <li><a href="#u-s-state-privacy-rights"><span>24</span>U.S. State Privacy Rights</a></li>
+          <li><a href="#international-users-and-international-data-transfers"><span>25</span>International Users and International Data Transfers</a></li>
+          <li><a href="#eea-united-kingdom-and-switzerland"><span>26</span>EEA, United Kingdom, and Switzerland</a></li>
+          <li><a href="#children-s-privacy"><span>27</span>Children’s Privacy</a></li>
+          <li><a href="#security"><span>28</span>Security</a></li>
+          <li><a href="#third-party-services-and-links"><span>29</span>Third-Party Services and Links</a></li>
+          <li><a href="#apple-app-store-and-other-application-marketplaces"><span>30</span>Apple App Store and Other Application Marketplaces</a></li>
+          <li><a href="#changes-to-this-privacy-policy"><span>31</span>Changes to This Privacy Policy</a></li>
+          <li><a href="#relationship-between-forerunners-holding-company-and-forerunners-live"><span>32</span>Relationship Between Forerunners Holding Company and Forerunners Live</a></li>
+          <li><a href="#contact-us-and-privacy-requests"><span>33</span>Contact Us and Privacy Requests</a></li>
+          <li><a href="#effective-date"><span>34</span>Effective Date</a></li>
+      </ol>
+    </nav>
 
-  <h2>How we use it</h2>
-  <p>To operate the service: signing you in, running live sessions, processing bookings and FR points activity, delivering notifications you've opted into, responding to support requests, and keeping the platform safe. We do not sell your data or use it for third-party advertising.</p>
+    <div class="policy-doc">
+      <p class="lede">
+        This Privacy Policy explains how Forerunners Holding Company collects, uses,
+        discloses, retains, and protects personal information when you access or use
+        Forerunners Live.
+      </p>
 
-  <h2>Who processes it</h2>
-  <ul>
-    <li><strong>Twilio</strong> — sends your sign-in verification code by SMS and powers live video/audio sessions.</li>
-    <li><strong>Stripe</strong> — handles all payments. We never see or store your card details.</li>
-    <li><strong>Expo</strong> — delivers push notifications.</li>
-    <li><strong>Amazon Web Services</strong> — hosts our servers and database, and stores uploaded files in private storage delivered through short-lived signed links.</li>
-  </ul>
+      <details class="policy-toc policy-toc-mobile">
+        <summary>Contents</summary>
+        <div class="inner">
+          <ol>
+          <li><a href="#introduction"><span>1</span>Introduction</a></li>
+          <li><a href="#information-we-collect"><span>2</span>Information We Collect</a></li>
+          <li><a href="#live-audio-and-video-sessions"><span>3</span>Live Audio and Video Sessions</a></li>
+          <li><a href="#public-group-and-private-sessions"><span>4</span>Public, Group, and Private Sessions</a></li>
+          <li><a href="#session-recordings"><span>5</span>Session Recordings</a></li>
+          <li><a href="#transcription-ai-summaries-and-intelligent-features"><span>6</span>Transcription, AI Summaries, and Intelligent Features</a></li>
+          <li><a href="#user-content"><span>7</span>User Content</a></li>
+          <li><a href="#payment-and-transaction-information"><span>8</span>Payment and Transaction Information</a></li>
+          <li><a href="#device-and-technical-information"><span>9</span>Device and Technical Information</a></li>
+          <li><a href="#usage-and-interaction-information"><span>10</span>Usage and Interaction Information</a></li>
+          <li><a href="#camera-microphone-photos-and-device-permissions"><span>11</span>Camera, Microphone, Photos, and Device Permissions</a></li>
+          <li><a href="#location-information"><span>12</span>Location Information</a></li>
+          <li><a href="#contacts-and-connections"><span>13</span>Contacts and Connections</a></li>
+          <li><a href="#information-from-third-parties"><span>14</span>Information From Third Parties</a></li>
+          <li><a href="#how-we-use-personal-information"><span>15</span>How We Use Personal Information</a></li>
+          <li><a href="#personalization-and-recommendations"><span>16</span>Personalization and Recommendations</a></li>
+          <li><a href="#analytics-cookies-and-similar-technologies"><span>17</span>Analytics, Cookies, and Similar Technologies</a></li>
+          <li><a href="#advertising-and-tracking"><span>18</span>Advertising and Tracking</a></li>
+          <li><a href="#how-we-disclose-personal-information"><span>19</span>How We Disclose Personal Information</a></li>
+          <li><a href="#aggregated-and-de-identified-information"><span>20</span>Aggregated and De-Identified Information</a></li>
+          <li><a href="#data-retention"><span>21</span>Data Retention</a></li>
+          <li><a href="#account-deletion-and-data-deletion"><span>22</span>Account Deletion and Data Deletion</a></li>
+          <li><a href="#your-choices-and-privacy-rights"><span>23</span>Your Choices and Privacy Rights</a></li>
+          <li><a href="#u-s-state-privacy-rights"><span>24</span>U.S. State Privacy Rights</a></li>
+          <li><a href="#international-users-and-international-data-transfers"><span>25</span>International Users and International Data Transfers</a></li>
+          <li><a href="#eea-united-kingdom-and-switzerland"><span>26</span>EEA, United Kingdom, and Switzerland</a></li>
+          <li><a href="#children-s-privacy"><span>27</span>Children’s Privacy</a></li>
+          <li><a href="#security"><span>28</span>Security</a></li>
+          <li><a href="#third-party-services-and-links"><span>29</span>Third-Party Services and Links</a></li>
+          <li><a href="#apple-app-store-and-other-application-marketplaces"><span>30</span>Apple App Store and Other Application Marketplaces</a></li>
+          <li><a href="#changes-to-this-privacy-policy"><span>31</span>Changes to This Privacy Policy</a></li>
+          <li><a href="#relationship-between-forerunners-holding-company-and-forerunners-live"><span>32</span>Relationship Between Forerunners Holding Company and Forerunners Live</a></li>
+          <li><a href="#contact-us-and-privacy-requests"><span>33</span>Contact Us and Privacy Requests</a></li>
+          <li><a href="#effective-date"><span>34</span>Effective Date</a></li>
+          </ol>
+        </div>
+      </details>
 
-  <h2>Live sessions</h2>
-  <p>Live classes, broadcasts, and 1:1 sessions happen in real time and are not recorded. Chat messages in broadcasts are ephemeral — they are kept in memory for the session and discarded when it ends.</p>
-
-  <h2>Deleting your account</h2>
-  <p>You can delete your account any time from <strong>Profile → Settings → Delete account</strong> in the app. Deletion is permanent. Records of financial transactions are preserved where required by law or for legitimate accounting purposes; everything else tied to your account is removed or unlinked.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy or your data: <a href="mailto:laith.a.haija@gmail.com">laith.a.haija@gmail.com</a>, or open a support ticket in the app.</p>
+    <section id="introduction" class="section">
+      <h2>
+        <span class="section-num">1</span>
+        Introduction
+      </h2>
+      <p>Forerunners Holding Company (“Forerunners,” “we,” “us,” or “our”) operates Forerunners Live, a live coaching, mentorship, learning, professional development, and community platform.</p>
+      <p>This Privacy Policy explains how we collect, use, disclose, retain, and protect personal information when you access or use the Forerunners Live mobile application, website, platform, and related products, features, content, programs, and services (collectively, the “Services”).</p>
+      <p>Forerunners Live enables users to discover and connect with coaches, mentors, entrepreneurs, educators, experts, creators, professionals, and other participants through live sessions, group experiences, digital content, communications, and related services.</p>
+      <p>This Privacy Policy applies to information processed by Forerunners Holding Company in connection with the Services.</p>
+      <p>By accessing or using the Services, you acknowledge the practices described in this Privacy Policy.</p>
+    </section>
+    <section id="information-we-collect" class="section">
+      <h2>
+        <span class="section-num">2</span>
+        Information We Collect
+      </h2>
+      <p>We may collect information:</p>
+      <ul>
+        <li>You provide directly to us;</li>
+        <li>We collect automatically when you use the Services;</li>
+        <li>Generated through your participation in the Services; and</li>
+        <li>Received from third parties where permitted.</li>
+      </ul>
+      <p>The particular information collected depends on how you interact with Forerunners Live and the features you choose to use.</p>
+      <h3>A. Account Information</h3>
+      <p>When you register for or maintain an account, we may collect:</p>
+      <ul>
+        <li>Name;</li>
+        <li>Email address;</li>
+        <li>Telephone number;</li>
+        <li>Username or display name;</li>
+        <li>Profile photograph;</li>
+        <li>Password or authentication information;</li>
+        <li>Country or general geographic region;</li>
+        <li>Language;</li>
+        <li>Time zone;</li>
+        <li>Account type;</li>
+        <li>Account preferences; and</li>
+        <li>Other information you choose to include in your profile.</li>
+      </ul>
+      <h3>B. Professional and Profile Information</h3>
+      <p>Depending on how you use Forerunners Live, you may provide:</p>
+      <ul>
+        <li>Job title;</li>
+        <li>Company or organization;</li>
+        <li>Professional biography;</li>
+        <li>Industry;</li>
+        <li>Areas of expertise;</li>
+        <li>Educational background;</li>
+        <li>Professional interests;</li>
+        <li>Skills;</li>
+        <li>Coaching or mentoring specialties;</li>
+        <li>Social or professional links;</li>
+        <li>Goals and areas of interest; and</li>
+        <li>Other information you choose to make part of your profile.</li>
+      </ul>
+      <p>Coaches, mentors, experts, and other professionals may be asked to provide additional information relating to qualifications, expertise, availability, experience, or their participation on the platform.</p>
+      <h3>C. Booking and Session Information</h3>
+      <p>When you discover, schedule, purchase, join, host, or participate in a session, we may collect:</p>
+      <ul>
+        <li>Sessions viewed or selected;</li>
+        <li>Mentor or coach selections;</li>
+        <li>Session dates and times;</li>
+        <li>Booking history;</li>
+        <li>Attendance;</li>
+        <li>Cancellations;</li>
+        <li>Rescheduling information;</li>
+        <li>Waitlist activity;</li>
+        <li>Session preferences;</li>
+        <li>Questions submitted before or during a session;</li>
+        <li>Session ratings;</li>
+        <li>Reviews;</li>
+        <li>Feedback; and</li>
+        <li>Information necessary to facilitate the session.</li>
+      </ul>
+      <h3>D. Communications</h3>
+      <p>We may collect communications you send or receive through the Services, including:</p>
+      <ul>
+        <li>Direct messages;</li>
+        <li>Session chat;</li>
+        <li>Questions submitted to coaches or speakers;</li>
+        <li>Support requests;</li>
+        <li>Feedback;</li>
+        <li>Survey responses;</li>
+        <li>Reports;</li>
+        <li>Reviews;</li>
+        <li>Comments; and</li>
+        <li>Other communications submitted through Forerunners Live.</li>
+      </ul>
+    </section>
+    <section id="live-audio-and-video-sessions" class="section">
+      <h2>
+        <span class="section-num">3</span>
+        Live Audio and Video Sessions
+      </h2>
+      <p>Live communication is a core component of Forerunners Live.</p>
+      <p>Depending on the session and features being used, participants may communicate using:</p>
+      <ul>
+        <li>Live audio;</li>
+        <li>Live video;</li>
+        <li>Text chat;</li>
+        <li>Questions and answers;</li>
+        <li>Reactions;</li>
+        <li>Screen sharing;</li>
+        <li>Presentations;</li>
+        <li>Files or links;</li>
+        <li>Polls; or</li>
+        <li>Other interactive functionality.</li>
+      </ul>
+      <p>If you activate your camera or microphone, Forerunners Live and service providers supporting the session may process the audio or video necessary to transmit and deliver that communication.</p>
+      <p>You control whether to activate your camera or microphone except where participation in a particular feature reasonably requires it.</p>
+      <p>Other participants in a live session may be able to hear or see information you voluntarily share during that session.</p>
+    </section>
+    <section id="public-group-and-private-sessions" class="section">
+      <h2>
+        <span class="section-num">4</span>
+        Public, Group, and Private Sessions
+      </h2>
+      <p>Forerunners Live may offer different types of sessions.</p>
+      <h3>Public Sessions</h3>
+      <p>Certain sessions may be available to a broad audience or accessible to members of the Forerunners Live community.</p>
+      <p>Information you share during a public session may be visible or audible to other participants.</p>
+      <h3>Group Sessions</h3>
+      <p>Certain sessions may be restricted to a defined group of registered participants.</p>
+      <p>Other people participating in the group session may be able to see your display name, profile information, communications, questions, and other information you elect to share.</p>
+      <h3>Private Sessions</h3>
+      <p>Certain sessions may be limited to a coach, mentor, expert, and one or more specified participants.</p>
+      <p>Although we design private sessions to limit access to the applicable participants and authorized service providers, you should not share information you do not want another participant to receive.</p>
+      <h3>Participant Responsibility</h3>
+      <p>Other users may independently record, screenshot, copy, save, or distribute information they receive, despite platform rules or expectations.</p>
+      <p>Forerunners cannot guarantee the actions of other users once information has been shared with them.</p>
+    </section>
+    <section id="session-recordings" class="section">
+      <h2>
+        <span class="section-num">5</span>
+        Session Recordings
+      </h2>
+      <p>Certain Forerunners Live sessions may be recorded.</p>
+      <p>For example, recording may be used to:</p>
+      <ul>
+        <li>Provide session replays;</li>
+        <li>Create educational content;</li>
+        <li>Allow participants to revisit sessions;</li>
+        <li>Create clips or highlights;</li>
+        <li>Support transcription or summarization;</li>
+        <li>Maintain platform safety;</li>
+        <li>Investigate reported misconduct; or</li>
+        <li>Support other functionality clearly disclosed to participants.</li>
+      </ul>
+      <p>Where appropriate, Forerunners Live will provide notice that a session is being recorded.</p>
+      <p>Recording practices may differ depending on the type of session.</p>
+      <p>Private or one-to-one sessions are not necessarily recorded merely because they occur through Forerunners Live.</p>
+      <p>If a session is designated as recorded, you should assume that your audio, video, questions, chat messages, or other contributions during the recorded portion may become part of the recording.</p>
+      <p>Recorded sessions may be available to participants, subscribers, members, or other audiences depending on the nature of the session and applicable permissions.</p>
+    </section>
+    <section id="transcription-ai-summaries-and-intelligent-features" class="section">
+      <h2>
+        <span class="section-num">6</span>
+        Transcription, AI Summaries, and Intelligent Features
+      </h2>
+      <p>Forerunners Live may offer artificial intelligence, machine learning, transcription, summarization, search, recommendation, or other intelligent functionality.</p>
+      <p>Where these features are offered, information may be processed to:</p>
+      <ul>
+        <li>Transcribe live or recorded sessions;</li>
+        <li>Generate session notes or summaries;</li>
+        <li>Identify session topics;</li>
+        <li>Make content searchable;</li>
+        <li>Recommend relevant coaches or mentors;</li>
+        <li>Recommend sessions, content, or programs;</li>
+        <li>Answer questions about available content;</li>
+        <li>Improve search and discovery;</li>
+        <li>Moderate content or detect abuse;</li>
+        <li>Assist customer support;</li>
+        <li>Personalize the user experience; or</li>
+        <li>Improve Forerunners Live products and services.</li>
+      </ul>
+      <p>For example, subject to applicable settings and law, Forerunners Live may use information about sessions you attend, mentors you follow, topics you explore, content you engage with, and interests you provide to recommend other mentors, sessions, or content that may be relevant to you.</p>
+      <p>The availability and operation of AI-enabled features may change as the Services evolve.</p>
+      <p>Where consent or additional notice is legally required for a particular form of AI or automated processing, we will provide it as required.</p>
+    </section>
+    <section id="user-content" class="section">
+      <h2>
+        <span class="section-num">7</span>
+        User Content
+      </h2>
+      <p>You may choose to submit or create content through Forerunners Live, including:</p>
+      <ul>
+        <li>Profile information;</li>
+        <li>Photographs;</li>
+        <li>Questions;</li>
+        <li>Comments;</li>
+        <li>Reviews;</li>
+        <li>Messages;</li>
+        <li>Session contributions;</li>
+        <li>Audio;</li>
+        <li>Video;</li>
+        <li>Documents;</li>
+        <li>Presentations;</li>
+        <li>Links; and</li>
+        <li>Other materials.</li>
+      </ul>
+      <p>We refer to this as “User Content.”</p>
+      <p>We process User Content as necessary to operate the features through which you provide it and for other purposes described in this Privacy Policy.</p>
+      <p>The visibility of User Content depends on the feature through which it is provided.</p>
+      <p>You should consider the audience before submitting personal, confidential, proprietary, or sensitive information.</p>
+    </section>
+    <section id="payment-and-transaction-information" class="section">
+      <h2>
+        <span class="section-num">8</span>
+        Payment and Transaction Information
+      </h2>
+      <p>If you purchase a session, subscription, membership, event, program, or other paid offering, we may collect information relating to the transaction, including:</p>
+      <ul>
+        <li>Product or service purchased;</li>
+        <li>Purchase price;</li>
+        <li>Transaction date;</li>
+        <li>Subscription status;</li>
+        <li>Renewal status;</li>
+        <li>Refund information;</li>
+        <li>Applicable taxes;</li>
+        <li>Payment status; and</li>
+        <li>Transaction identifiers.</li>
+      </ul>
+      <p>Payments may be processed through Apple, Google, payment processors, financial institutions, or other authorized payment providers.</p>
+      <p>When a third-party payment provider processes payment information directly, Forerunners generally does not need to receive your complete payment-card number.</p>
+      <p>Third-party payment providers process information according to their own terms and privacy practices.</p>
+    </section>
+    <section id="device-and-technical-information" class="section">
+      <h2>
+        <span class="section-num">9</span>
+        Device and Technical Information
+      </h2>
+      <p>When you access or use Forerunners Live, we may automatically receive certain device and technical information, including:</p>
+      <ul>
+        <li>Device type;</li>
+        <li>Device model;</li>
+        <li>Operating system;</li>
+        <li>Operating-system version;</li>
+        <li>App version;</li>
+        <li>Browser type;</li>
+        <li>IP address;</li>
+        <li>Language setting;</li>
+        <li>Time zone;</li>
+        <li>General location derived from IP address;</li>
+        <li>Device or application identifiers;</li>
+        <li>Network information;</li>
+        <li>Login information;</li>
+        <li>Error information;</li>
+        <li>Crash reports;</li>
+        <li>Performance data; and</li>
+        <li>Diagnostic information.</li>
+      </ul>
+      <p>We may use this information to operate, secure, troubleshoot, analyze, and improve the Services.</p>
+    </section>
+    <section id="usage-and-interaction-information" class="section">
+      <h2>
+        <span class="section-num">10</span>
+        Usage and Interaction Information
+      </h2>
+      <p>We may collect information about how you use and interact with Forerunners Live, including:</p>
+      <ul>
+        <li>Sessions viewed;</li>
+        <li>Searches;</li>
+        <li>Coaches or mentors viewed or followed;</li>
+        <li>Content viewed;</li>
+        <li>Content engagement;</li>
+        <li>Buttons or features used;</li>
+        <li>Session attendance;</li>
+        <li>Session duration;</li>
+        <li>Pages or screens viewed;</li>
+        <li>Clicks;</li>
+        <li>Navigation activity;</li>
+        <li>Referral information;</li>
+        <li>Notification interactions;</li>
+        <li>Favorites or saved content;</li>
+        <li>Recommendations viewed;</li>
+        <li>Reviews and ratings; and</li>
+        <li>General patterns of interaction with the Services.</li>
+      </ul>
+      <p>We may use this information for analytics, personalization, recommendations, product development, security, and improving the user experience.</p>
+    </section>
+    <section id="camera-microphone-photos-and-device-permissions" class="section">
+      <h2>
+        <span class="section-num">11</span>
+        Camera, Microphone, Photos, and Device Permissions
+      </h2>
+      <p>Certain Forerunners Live features may request access to capabilities on your device.</p>
+      <h3>Camera</h3>
+      <p>Camera access may be requested when you choose to participate in video sessions, upload or capture profile images, scan information, or use other camera-enabled functionality.</p>
+      <h3>Microphone</h3>
+      <p>Microphone access may be requested when you participate in live audio or video communication or use voice-enabled features.</p>
+      <h3>Photos and Media</h3>
+      <p>Photo-library access may be requested if you choose to upload profile photographs, content, documents, or other media.</p>
+      <h3>Notifications</h3>
+      <p>We may request permission to send push notifications relating to:</p>
+      <ul>
+        <li>Upcoming sessions;</li>
+        <li>Booking changes;</li>
+        <li>Session reminders;</li>
+        <li>Messages;</li>
+        <li>Account activity;</li>
+        <li>New content;</li>
+        <li>Coaches or mentors you follow;</li>
+        <li>Product announcements; and</li>
+        <li>Other relevant communications.</li>
+      </ul>
+      <p>You can manage these permissions through your device settings.</p>
+    </section>
+    <section id="location-information" class="section">
+      <h2>
+        <span class="section-num">12</span>
+        Location Information
+      </h2>
+      <p>Forerunners Live may process general geographic information derived from your IP address, account information, time zone, or other technical signals.</p>
+      <p>This information may be used to:</p>
+      <ul>
+        <li>Determine regional availability;</li>
+        <li>Display appropriate session times;</li>
+        <li>Localize content;</li>
+        <li>Detect security threats;</li>
+        <li>Prevent fraud;</li>
+        <li>Comply with legal requirements; or</li>
+        <li>Improve the Services.</li>
+      </ul>
+      <p>If a feature requests access to more precise device location information, Forerunners Live will request the applicable device permission before accessing that information.</p>
+    </section>
+    <section id="contacts-and-connections" class="section">
+      <h2>
+        <span class="section-num">13</span>
+        Contacts and Connections
+      </h2>
+      <p>If Forerunners Live offers a feature allowing you to find contacts, invite other people, or identify connections, we may request permission to access information necessary to provide that functionality.</p>
+      <p>We will only access device contacts where the applicable feature is offered and you grant the required permission.</p>
+      <p>You can revoke contact access through your device settings.</p>
+      <p>We may also receive information about another person when a user sends that person an invitation or otherwise provides information necessary to facilitate a connection.</p>
+      <p>Users should only provide another person’s information when they have an appropriate basis to do so.</p>
+    </section>
+    <section id="information-from-third-parties" class="section">
+      <h2>
+        <span class="section-num">14</span>
+        Information From Third Parties
+      </h2>
+      <p>We may receive information about you from third parties, including:</p>
+      <ul>
+        <li>Authentication providers;</li>
+        <li>App marketplaces;</li>
+        <li>Payment providers;</li>
+        <li>Coaches or mentors;</li>
+        <li>Business partners;</li>
+        <li>Event partners;</li>
+        <li>Marketing partners;</li>
+        <li>Analytics providers;</li>
+        <li>Fraud-prevention providers; or</li>
+        <li>Other services you choose to connect with Forerunners Live.</li>
+      </ul>
+      <p>If you choose to sign in using a third-party authentication service, we may receive information permitted by your settings with that service, such as your name, email address, or account identifier.</p>
+    </section>
+    <section id="how-we-use-personal-information" class="section">
+      <h2>
+        <span class="section-num">15</span>
+        How We Use Personal Information
+      </h2>
+      <p>We may use personal information to:</p>
+      <ul>
+        <li>Create and administer accounts;</li>
+        <li>Authenticate users;</li>
+        <li>Provide the Services;</li>
+        <li>Facilitate live sessions;</li>
+        <li>Connect users with coaches, mentors, and experts;</li>
+        <li>Schedule and manage bookings;</li>
+        <li>Process transactions;</li>
+        <li>Manage subscriptions;</li>
+        <li>Personalize experiences;</li>
+        <li>Recommend mentors, coaches, sessions, programs, or content;</li>
+        <li>Provide search and discovery;</li>
+        <li>Deliver communications;</li>
+        <li>Send session reminders;</li>
+        <li>Provide customer support;</li>
+        <li>Process feedback;</li>
+        <li>Develop new features;</li>
+        <li>Analyze product usage;</li>
+        <li>Improve performance and reliability;</li>
+        <li>Conduct research and product development;</li>
+        <li>Detect fraud;</li>
+        <li>Prevent spam and abuse;</li>
+        <li>Protect users and platform safety;</li>
+        <li>Investigate reported violations;</li>
+        <li>Enforce our Terms and policies;</li>
+        <li>Comply with legal requirements;</li>
+        <li>Protect our rights and property; and</li>
+        <li>Operate and improve Forerunners Holding Company’s business.</li>
+      </ul>
+      <p>Where permitted by law, we may also use information to communicate with you about products, programs, sessions, mentors, coaches, events, or opportunities that may interest you.</p>
+    </section>
+    <section id="personalization-and-recommendations" class="section">
+      <h2>
+        <span class="section-num">16</span>
+        Personalization and Recommendations
+      </h2>
+      <p>Forerunners Live is designed to help users discover people, knowledge, and experiences relevant to their interests.</p>
+      <p>We may personalize the Services based on information such as:</p>
+      <ul>
+        <li>Interests you provide;</li>
+        <li>Coaches or mentors you follow;</li>
+        <li>Sessions you attend;</li>
+        <li>Sessions you save;</li>
+        <li>Search activity;</li>
+        <li>Content you view;</li>
+        <li>Topics you engage with;</li>
+        <li>Ratings and feedback;</li>
+        <li>Professional interests;</li>
+        <li>Language;</li>
+        <li>Location or time zone; and</li>
+        <li>Other interactions with the Services.</li>
+      </ul>
+      <p>Personalization may be performed using automated systems, recommendation engines, machine learning, or similar technologies.</p>
+    </section>
+    <section id="analytics-cookies-and-similar-technologies" class="section">
+      <h2>
+        <span class="section-num">17</span>
+        Analytics, Cookies, and Similar Technologies
+      </h2>
+      <p>Our websites and Services may use cookies, software development kits (“SDKs”), pixels, local storage, analytics tools, and similar technologies.</p>
+      <p>These technologies may help us:</p>
+      <ul>
+        <li>Keep users signed in;</li>
+        <li>Remember preferences;</li>
+        <li>Measure usage;</li>
+        <li>Understand navigation;</li>
+        <li>Measure feature performance;</li>
+        <li>Diagnose technical problems;</li>
+        <li>Prevent fraud;</li>
+        <li>Improve security;</li>
+        <li>Improve the Services; and</li>
+        <li>Understand the effectiveness of communications or campaigns.</li>
+      </ul>
+      <p>The technologies used may vary between our website, mobile applications, and other Services.</p>
+      <p>Where legally required, we will request consent before using certain non-essential technologies.</p>
+    </section>
+    <section id="advertising-and-tracking" class="section">
+      <h2>
+        <span class="section-num">18</span>
+        Advertising and Tracking
+      </h2>
+      <p>Forerunners Live may promote its Services through third-party websites, applications, social platforms, or advertising services.</p>
+      <p>We may measure the effectiveness of promotional activities using permitted technologies.</p>
+      <p>If Forerunners engages in activity that constitutes tracking under Apple’s applicable platform rules, or requires consent under applicable law, we will request required permission before engaging in that activity.</p>
+      <p>Declining tracking permission will not prevent you from accessing the core functionality of Forerunners Live.</p>
+      <p>We do not sell personal information for monetary consideration.</p>
+    </section>
+    <section id="how-we-disclose-personal-information" class="section">
+      <h2>
+        <span class="section-num">19</span>
+        How We Disclose Personal Information
+      </h2>
+      <p>We may disclose personal information as described below.</p>
+      <h3>A. Coaches, Mentors, Experts, and Session Participants</h3>
+      <p>We may provide information necessary to facilitate interactions between users.</p>
+      <p>For example, when you book a coaching session, the applicable coach may receive your name, booking information, profile information, and information you elect to provide in connection with the session.</p>
+      <p>Information you voluntarily communicate during sessions may be available to other participants in those sessions.</p>
+      <h3>B. Service Providers</h3>
+      <p>We may engage service providers to perform services on our behalf, including:</p>
+      <ul>
+        <li>Cloud hosting;</li>
+        <li>Data storage;</li>
+        <li>Authentication;</li>
+        <li>Video or audio communications;</li>
+        <li>Payment processing;</li>
+        <li>Analytics;</li>
+        <li>Email delivery;</li>
+        <li>Push notifications;</li>
+        <li>Customer support;</li>
+        <li>Content delivery;</li>
+        <li>Transcription;</li>
+        <li>Artificial intelligence functionality;</li>
+        <li>Security;</li>
+        <li>Fraud prevention;</li>
+        <li>Database management; and</li>
+        <li>Technical infrastructure.</li>
+      </ul>
+      <p>These providers may process information on our behalf as necessary to perform their services.</p>
+      <p>We expect service providers that process personal information on our behalf to provide protections consistent with their contractual obligations and applicable law.</p>
+      <h3>C. Business and Program Partners</h3>
+      <p>When you participate in a program, event, promotion, or service involving a business or program partner, we may disclose information necessary to provide that experience, subject to applicable notices and permissions.</p>
+      <h3>D. Legal Requirements and Safety</h3>
+      <p>We may disclose information if we reasonably believe disclosure is necessary to:</p>
+      <ul>
+        <li>Comply with law;</li>
+        <li>Respond to lawful legal process;</li>
+        <li>Respond to governmental requests;</li>
+        <li>Enforce agreements or policies;</li>
+        <li>Detect or investigate fraud;</li>
+        <li>Protect against abuse or security threats;</li>
+        <li>Protect Forerunners Holding Company’s rights or property;</li>
+        <li>Protect users; or</li>
+        <li>Protect the rights, safety, or property of another person.</li>
+      </ul>
+      <h3>E. Corporate Transactions</h3>
+      <p>If Forerunners Holding Company is involved in a merger, acquisition, financing, investment, restructuring, bankruptcy, sale of assets, or similar corporate transaction, information may be disclosed or transferred as part of that transaction subject to applicable law.</p>
+    </section>
+    <section id="aggregated-and-de-identified-information" class="section">
+      <h2>
+        <span class="section-num">20</span>
+        Aggregated and De-Identified Information
+      </h2>
+      <p>We may create aggregated, statistical, or de-identified information from information collected through the Services.</p>
+      <p>We may use this information for purposes such as:</p>
+      <ul>
+        <li>Analytics;</li>
+        <li>Research;</li>
+        <li>Product development;</li>
+        <li>Measuring platform performance;</li>
+        <li>Understanding trends;</li>
+        <li>Business planning; and</li>
+        <li>Improving Forerunners Live.</li>
+      </ul>
+      <p>Where information has been de-identified, we will not attempt to re-identify it except where permitted by law for purposes such as evaluating whether de-identification techniques are effective.</p>
+    </section>
+    <section id="data-retention" class="section">
+      <h2>
+        <span class="section-num">21</span>
+        Data Retention
+      </h2>
+      <p>We retain personal information for as long as reasonably necessary for the purposes for which it was collected and for legitimate operational, business, legal, security, or compliance purposes.</p>
+      <p>Retention periods may depend on factors such as:</p>
+      <ul>
+        <li>Whether your account remains active;</li>
+        <li>The nature of the information;</li>
+        <li>The reason it was collected;</li>
+        <li>Transaction requirements;</li>
+        <li>Contractual obligations;</li>
+        <li>Fraud-prevention needs;</li>
+        <li>Safety and security needs;</li>
+        <li>Dispute-resolution requirements;</li>
+        <li>Applicable statutes of limitation; and</li>
+        <li>Legal, tax, accounting, or regulatory requirements.</li>
+      </ul>
+      <p>Different categories of information may therefore be retained for different periods.</p>
+      <p>When personal information is no longer reasonably necessary, we may delete, anonymize, or de-identify it.</p>
+      <p>Information may remain for a limited period in backups or disaster-recovery systems until those systems are overwritten or the information is otherwise deleted through ordinary retention processes.</p>
+    </section>
+    <section id="account-deletion-and-data-deletion" class="section">
+      <h2>
+        <span class="section-num">22</span>
+        Account Deletion and Data Deletion
+      </h2>
+      <p>You may request deletion of your Forerunners Live account.</p>
+      <p>Where Forerunners Live permits account creation through the mobile application, users may initiate account deletion through functionality provided within the application.</p>
+      <p>Deleting the Forerunners Live application from your device does not itself delete your Forerunners Live account.</p>
+      <p>Following a valid account-deletion request, we will delete or de-identify information associated with the account except information we are permitted or required to retain.</p>
+      <p>For example, we may retain limited information when reasonably necessary to:</p>
+      <ul>
+        <li>Complete or document transactions;</li>
+        <li>Comply with tax, accounting, or legal obligations;</li>
+        <li>Prevent fraud or abuse;</li>
+        <li>Resolve disputes;</li>
+        <li>Enforce agreements;</li>
+        <li>Maintain security;</li>
+        <li>Protect legal rights; or</li>
+        <li>Comply with regulatory requirements.</li>
+      </ul>
+      <p>Certain records of content or communications may also remain where another user has an independent right to retain that information or where the information has been incorporated into a recorded public session, subject to applicable law.</p>
+      <p>We may retain aggregated or de-identified information that can no longer reasonably be associated with you.</p>
+      <p>If you purchased a subscription through Apple, Google, or another third-party marketplace, deleting your Forerunners Live account may not itself cancel the marketplace subscription. Subscription management may need to be completed through the platform through which the subscription was purchased.</p>
+    </section>
+    <section id="your-choices-and-privacy-rights" class="section">
+      <h2>
+        <span class="section-num">23</span>
+        Your Choices and Privacy Rights
+      </h2>
+      <p>Depending on your location, you may have rights concerning your personal information.</p>
+      <p>These may include the right to:</p>
+      <ul>
+        <li>Request access to personal information;</li>
+        <li>Request correction;</li>
+        <li>Request deletion;</li>
+        <li>Obtain a copy of certain personal information;</li>
+        <li>Request portability;</li>
+        <li>Restrict certain processing;</li>
+        <li>Object to certain processing;</li>
+        <li>Withdraw consent;</li>
+        <li>Opt out of marketing communications;</li>
+        <li>Opt out of certain targeted advertising;</li>
+        <li>Limit certain uses of sensitive information;</li>
+        <li>Appeal certain privacy decisions; or</li>
+        <li>Lodge a complaint with an applicable regulator.</li>
+      </ul>
+      <p>Not every right applies in every jurisdiction or circumstance.</p>
+      <p>We may need to verify your identity before fulfilling certain requests.</p>
+      <h3>Withdrawing Consent</h3>
+      <p>Where we rely on consent, you may withdraw that consent through available settings, device permissions, unsubscribe controls, or by contacting us.</p>
+      <p>Withdrawal of consent does not affect processing lawfully performed before consent was withdrawn.</p>
+      <h3>Marketing</h3>
+      <p>You may unsubscribe from promotional emails using the unsubscribe mechanism in those messages.</p>
+      <p>We may continue sending necessary non-promotional communications, including:</p>
+      <ul>
+        <li>Booking confirmations;</li>
+        <li>Session reminders;</li>
+        <li>Transaction notices;</li>
+        <li>Account notices;</li>
+        <li>Security alerts; and</li>
+        <li>Material changes affecting the Services.</li>
+      </ul>
+      <h3>Device Permissions</h3>
+      <p>You may revoke permissions such as camera, microphone, contacts, photos, notifications, and location through your device settings.</p>
+      <p>Certain features may no longer work if you revoke a permission necessary for that feature.</p>
+    </section>
+    <section id="u-s-state-privacy-rights" class="section">
+      <h2>
+        <span class="section-num">24</span>
+        U.S. State Privacy Rights
+      </h2>
+      <p>Residents of certain U.S. states may have additional rights under applicable state privacy laws.</p>
+      <p>Depending on the applicable law and whether it applies to Forerunners Holding Company, rights may include:</p>
+      <ul>
+        <li>Access;</li>
+        <li>Correction;</li>
+        <li>Deletion;</li>
+        <li>Data portability;</li>
+        <li>Opting out of the sale of personal information;</li>
+        <li>Opting out of sharing for cross-context behavioral advertising;</li>
+        <li>Opting out of targeted advertising;</li>
+        <li>Limiting certain processing of sensitive personal information;</li>
+        <li>Opting out of certain profiling or automated decision-making activities; and</li>
+        <li>Appealing the denial of certain privacy requests.</li>
+      </ul>
+      <p>Forerunners Holding Company does not sell personal information for monetary consideration.</p>
+      <p>If any of our activities constitute “sale,” “sharing,” or “targeted advertising” under an applicable state privacy law, we will provide applicable notices and opt-out mechanisms as required.</p>
+      <p>We will not unlawfully discriminate against you for exercising an applicable privacy right.</p>
+      <p>Where permitted, you may use an authorized agent to submit certain requests on your behalf. We may take reasonable measures to verify the authorization and your identity.</p>
+    </section>
+    <section id="international-users-and-international-data-transfers" class="section">
+      <h2>
+        <span class="section-num">25</span>
+        International Users and International Data Transfers
+      </h2>
+      <p>Forerunners Live may be used by people around the world.</p>
+      <p>Personal information may therefore be processed in the United States and in other countries in which Forerunners Holding Company, its affiliates, service providers, or partners operate.</p>
+      <p>Privacy and data-protection laws in those countries may differ from the laws where you reside.</p>
+      <p>Where applicable law requires safeguards for international transfers of personal data, we will use appropriate legally recognized safeguards.</p>
+      <p>These may include:</p>
+      <ul>
+        <li>Standard contractual clauses;</li>
+        <li>Approved contractual protections;</li>
+        <li>Transfers to jurisdictions recognized as providing adequate protection;</li>
+        <li>Technical and organizational measures;</li>
+        <li>Consent where legally appropriate; or</li>
+        <li>Other permitted transfer mechanisms.</li>
+      </ul>
+    </section>
+    <section id="eea-united-kingdom-and-switzerland" class="section">
+      <h2>
+        <span class="section-num">26</span>
+        EEA, United Kingdom, and Switzerland
+      </h2>
+      <p>If you are located in the European Economic Area (“EEA”), United Kingdom (“UK”), or Switzerland, applicable data-protection law may provide additional rights.</p>
+      <h3>Legal Bases for Processing</h3>
+      <p>Depending on the activity, our legal bases may include:</p>
+      <p>Performance of a Contract: where processing is necessary to provide Services you request, administer your account, facilitate sessions, process bookings, or fulfill contractual obligations.</p>
+      <p>Legitimate Interests: where processing is reasonably necessary for interests such as operating, securing, understanding, developing, and improving Forerunners Live, preventing fraud and abuse, providing support, and operating our business, provided those interests are not overridden by applicable rights.</p>
+      <p>Consent: where you consent to particular processing, including certain marketing, device access, recordings, cookies, tracking technologies, or other functionality where consent is appropriate or legally required.</p>
+      <p>Legal Obligation: where processing is necessary to comply with applicable law.</p>
+      <p>Vital Interests: in limited situations where processing is necessary to protect a person’s life, health, or safety.</p>
+      <h3>Data Protection Rights</h3>
+      <p>Subject to applicable law, you may have rights to:</p>
+      <ul>
+        <li>Access personal data;</li>
+        <li>Correct personal data;</li>
+        <li>Request erasure;</li>
+        <li>Restrict processing;</li>
+        <li>Object to processing;</li>
+        <li>Obtain data portability;</li>
+        <li>Withdraw consent; and</li>
+        <li>Lodge a complaint with an applicable supervisory authority.</li>
+      </ul>
+    </section>
+    <section id="children-s-privacy" class="section">
+      <h2>
+        <span class="section-num">27</span>
+        Children’s Privacy
+      </h2>
+      <p>Forerunners Live is not directed to children under 13 years of age, and we do not knowingly collect personal information from children under 13 contrary to applicable law.</p>
+      <p>If we learn that personal information from a child under 13 has been collected in violation of applicable law, we will take reasonable steps to delete it.</p>
+      <p>Parents or legal guardians who believe a child has provided personal information to Forerunners Live may contact us using the information below.</p>
+      <p>Certain programs, sessions, locations, or jurisdictions may impose a higher minimum age or require parental or guardian authorization.</p>
+      <p>If Forerunners Holding Company intentionally introduces programs designed for minors, those programs may be subject to additional privacy notices, parental-consent procedures, participation requirements, and safety protections.</p>
+    </section>
+    <section id="security" class="section">
+      <h2>
+        <span class="section-num">28</span>
+        Security
+      </h2>
+      <p>We use reasonable administrative, organizational, technical, and physical safeguards designed to protect personal information against:</p>
+      <ul>
+        <li>Unauthorized access;</li>
+        <li>Unauthorized disclosure;</li>
+        <li>Loss;</li>
+        <li>Theft;</li>
+        <li>Misuse;</li>
+        <li>Alteration; and</li>
+        <li>Destruction.</li>
+      </ul>
+      <p>Depending on the circumstances, security measures may include:</p>
+      <ul>
+        <li>Encryption;</li>
+        <li>Authentication;</li>
+        <li>Access controls;</li>
+        <li>Secure infrastructure;</li>
+        <li>Security monitoring;</li>
+        <li>Logging;</li>
+        <li>Restricted employee and contractor access;</li>
+        <li>Fraud detection;</li>
+        <li>Backup and recovery procedures;</li>
+        <li>Security testing; and</li>
+        <li>Vendor security requirements.</li>
+      </ul>
+      <p>No Internet transmission, electronic storage system, or security method can be guaranteed to be completely secure.</p>
+      <p>Accordingly, we cannot guarantee absolute security.</p>
+      <p>You are responsible for maintaining the confidentiality of your login credentials and should notify us if you believe your account has been compromised.</p>
+    </section>
+    <section id="third-party-services-and-links" class="section">
+      <h2>
+        <span class="section-num">29</span>
+        Third-Party Services and Links
+      </h2>
+      <p>Forerunners Live may contain links to or integrations with third-party services.</p>
+      <p>These may include:</p>
+      <ul>
+        <li>Payment providers;</li>
+        <li>App marketplaces;</li>
+        <li>Authentication services;</li>
+        <li>Social platforms;</li>
+        <li>Video technologies;</li>
+        <li>Websites;</li>
+        <li>Resources supplied by coaches;</li>
+        <li>Productivity tools; or</li>
+        <li>Other third-party services.</li>
+      </ul>
+      <p>Third parties may collect and process information independently under their own terms and privacy policies.</p>
+      <p>Forerunners Holding Company is not responsible for the privacy practices, content, security, or conduct of independent third parties.</p>
+      <p>We encourage you to review the privacy policies of third-party services before providing personal information to them.</p>
+    </section>
+    <section id="apple-app-store-and-other-application-marketplaces" class="section">
+      <h2>
+        <span class="section-num">30</span>
+        Apple App Store and Other Application Marketplaces
+      </h2>
+      <p>If you download Forerunners Live through the Apple App Store, Google Play, or another application marketplace, the marketplace operator may independently collect information about you and your use of its services.</p>
+      <p>Information collected directly by an application marketplace is governed by that marketplace’s terms and privacy practices.</p>
+      <p>Purchases made through a marketplace may also be processed and managed by that marketplace.</p>
+      <p>Forerunners Holding Company’s handling of information it receives in connection with Forerunners Live remains subject to this Privacy Policy.</p>
+    </section>
+    <section id="changes-to-this-privacy-policy" class="section">
+      <h2>
+        <span class="section-num">31</span>
+        Changes to This Privacy Policy
+      </h2>
+      <p>We may update this Privacy Policy periodically to reflect changes to:</p>
+      <ul>
+        <li>Forerunners Live;</li>
+        <li>Our data practices;</li>
+        <li>Technology;</li>
+        <li>Service providers;</li>
+        <li>Applicable laws;</li>
+        <li>Regulatory requirements; or</li>
+        <li>Our business operations.</li>
+      </ul>
+      <p>When this Privacy Policy changes, we will update the “Last Updated” date.</p>
+      <p>If changes are material, we may provide additional notice through the application, website, email, push notification, or another appropriate method.</p>
+      <p>Where applicable law requires consent for a material change in processing, we will request that consent as required.</p>
+      <p>We encourage you to periodically review this Privacy Policy.</p>
+    </section>
+    <section id="relationship-between-forerunners-holding-company-and-forerunners-live" class="section">
+      <h2>
+        <span class="section-num">32</span>
+        Relationship Between Forerunners Holding Company and Forerunners Live
+      </h2>
+      <p>Forerunners Live is a product and service operated by Forerunners Holding Company.</p>
+      <p>References in this Privacy Policy to “Forerunners,” “we,” “us,” or “our” refer to Forerunners Holding Company, unless otherwise indicated.</p>
+      <p>References to “Forerunners Live” refer to the Forerunners Live application, website, platform, and related products, features, programs, content, and services.</p>
+      <p>Forerunners Holding Company is responsible for the personal-information practices described in this Privacy Policy except where another organization expressly acts independently with respect to its own processing.</p>
+    </section>
+    <section id="contact-us-and-privacy-requests" class="section">
+      <h2>
+        <span class="section-num">33</span>
+        Contact Us and Privacy Requests
+      </h2>
+      <p>If you have questions about this Privacy Policy, Forerunners Live’s privacy practices, or information associated with your account, or if you wish to exercise an applicable privacy right, please contact:</p>
+      <p>Forerunners Holding Company<br> Forerunners Live — Privacy Team</p>
+      <p>Email: <a href="mailto:privacy@forerunners.org">privacy@forerunners.org</a><br> Website: <a href="https://forerunners.org">forerunners.org</a></p>
+      <p>You may also use privacy, account-management, or account-deletion functionality available through Forerunners Live.</p>
+      <p>When submitting a privacy request, please provide sufficient information for us to identify the relevant account and understand your request.</p>
+      <p>For security purposes, we may need to verify your identity before fulfilling certain requests.</p>
+      <p>Please do not send passwords, full payment-card numbers, government identification numbers, or unnecessary sensitive information by email.</p>
+    </section>
+    <section id="effective-date" class="section">
+      <h2>
+        <span class="section-num">34</span>
+        Effective Date
+      </h2>
+      <p>This Privacy Policy is effective as of August 13, 2026.</p>
+      <p>Last Updated: August 13, 2026</p>
+      <p>© 2026 Forerunners Holding Company. All rights reserved.</p>
+      <p>Forerunners Live is a product of Forerunners Holding Company.</p>
+    </section>
+    </div>
+  </div>
 </main>
 <footer>
-  © 2026 Forerunners · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a>
+  © 2026 Forerunners Holding Company · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a>
 </footer>
+<button class="policy-top" id="policyTop" type="button" aria-label="Back to top"></button>
+<script>
+(function () {
+  var progress = document.getElementById("policyProgress");
+  var top = document.getElementById("policyTop");
+  // Scroll-spy drives the desktop rail only; the mobile list sits inside a
+  // <details> that is collapsed while the reader is actually reading.
+  var links = [].slice.call(document.querySelectorAll(".policy-rail a[href^='#']"));
+  var sections = links
+    .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  var current = null;
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? doc.scrollTop / max : 0) + ")";
+    top.classList.toggle("on", doc.scrollTop > 700);
+
+    var line = doc.clientHeight * 0.33;
+    var active = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) active = sections[i];
+      else break;
+    }
+    if (active && active.id !== current) {
+      current = active.id;
+      links.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  var mobile = document.querySelector(".policy-toc-mobile");
+  if (mobile) {
+    mobile.addEventListener("click", function (e) {
+      if (e.target.closest("a")) mobile.open = false;
+    });
+  }
+
+  onScroll();
+})();
+</script>
 </body>
 </html>
